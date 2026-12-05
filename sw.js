@@ -1,4 +1,22 @@
-var C='mizan-v3',F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
-self.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(F)}));self.skipWaiting()});
-self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!=C}).map(function(x){return caches.delete(x)}))}));self.clients.claim()});
-self.addEventListener('fetch',function(e){if(e.request.method!='GET'||new URL(e.request.url).origin!==location.origin)return;e.respondWith(fetch(e.request).then(function(r){var c=r.clone();caches.open(C).then(function(x){x.put(e.request,c)});return r}).catch(function(){return caches.match(e.request).then(function(m){return m||caches.match('index.html')})}))});
+// പൊതുവായ ആപ്പ് ഫയലുകൾ മാത്രം കാഷ് ചെയ്യുന്നു; സ്വകാര്യ വിവരങ്ങൾ ഒരിക്കലും ഇല്ല
+const CACHE = 'm360-v5';
+const FILES = ['./','index.html','style.css','app.js','setup.js','modules.js','manifest.webmanifest','icon-192.png','icon-512.png','offline.html'];
+
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys()
+    .then(keys => Promise.all(keys.filter(k => k.startsWith('m360-') && k !== CACHE).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
+});
+// ആദ്യം നെറ്റ്‌വർക്ക്, കിട്ടിയില്ലെങ്കിൽ കാഷ്
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET') return;
+  e.respondWith(fetch(e.request).catch(async () => {
+    const hit = await caches.match(e.request);
+    if (hit) return hit;
+    if (e.request.mode === 'navigate') return caches.match('offline.html');
+    return Response.error();
+  }));
+});

@@ -1,236 +1,33 @@
-<!DOCTYPE html>
-<html lang="ml"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1f8a5b"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="description" content="Prayer diary and good-deeds scale"><title>Mizan – മീസാൻ – الميزان</title>
-<style>
-:root{--bg:#f6f3ea;--card:#fff;--tx:#1d2b24;--mu:#6b776f;--g:#1f8a5b;--gl:#dff3e8;--r:#c0392b;--rl:#fbe3df;--ac:#b8892b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a15;--card:#1a2720;--tx:#e8efe9;--mu:#9aa9a0;--g:#3fc088;--gl:#1b3a2c;--r:#ee6b5c;--rl:#40211d;--ac:#e0b44f}}
-:root[data-theme="dark"]{--bg:#101a15;--card:#1a2720;--tx:#e8efe9;--mu:#9aa9a0;--g:#3fc088;--gl:#1b3a2c;--r:#ee6b5c;--rl:#40211d;--ac:#e0b44f}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Noto Sans Malayalam","Noto Naskh Arabic","Segoe UI",sans-serif;line-height:1.5}
-.w{max-width:520px;margin:0 auto;padding:14px}
-h1{font-size:20px;text-align:center;margin:6px 0 2px}.sub{text-align:center;color:var(--mu);font-size:13px;margin-bottom:10px}
-.card{background:var(--card);border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 1px 4px #0001}
-.tabs{display:flex;gap:8px;justify-content:center;margin-bottom:6px}
-.tabs button{flex:1;padding:8px;border-radius:10px;border:1px solid var(--mu);background:none;color:var(--tx);font:inherit}
-.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
-.pc{display:flex;gap:8px;justify-content:space-between;font-weight:700;direction:ltr}.pc .g{color:var(--g)}.pc .r{color:var(--r)}
-#st{text-align:center;font-size:14px;margin-top:4px}
-h2{font-size:16px;margin:0 0 8px}
-.pr{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.pr button{padding:10px 2px;border-radius:12px;border:2px solid var(--g);background:none;color:var(--tx);font:inherit;font-size:13px}
-.pr button.on{background:var(--g);color:#fff}
-.pr.s{grid-template-columns:repeat(4,1fr)}.pr.s button{border-color:var(--ac)}.pr.s button.on{background:var(--ac)}
-.ch{display:flex;flex-wrap:wrap;gap:6px}.ch button{padding:7px 10px;border-radius:999px;border:0;font:inherit;font-size:13px;color:var(--tx)}
-.ch.gd button{background:var(--gl)}.ch.bd button{background:var(--rl)}
-.add{display:flex;gap:6px;margin-top:8px}
-.add input,.add select{padding:8px;border-radius:10px;border:1px solid var(--mu);background:var(--bg);color:var(--tx);font:inherit;min-width:0}
-.add input{flex:1}.add button{padding:8px 12px;border-radius:10px;border:0;color:#fff;font:inherit}
-ul{list-style:none;padding:0;margin:8px 0 0}
-li{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-top:1px solid #8883;font-size:14px}
-li button{background:none;border:0;color:var(--mu);font-size:18px}
-.tw{width:100%;padding:10px;border-radius:12px;border:2px solid var(--ac);background:none;color:var(--tx);font:inherit;margin-top:10px}
-.fn{font-size:12px;color:var(--mu);text-align:center;margin:14px 0}
-.lv{display:flex;justify-content:space-between;font-weight:700}.bar{height:10px;border-radius:6px;background:var(--bg);margin-top:6px;overflow:hidden;direction:ltr}.bar i{display:block;height:100%;background:var(--g);transition:width .6s}
-.bgs{display:grid;grid-template-columns:1fr 1fr;gap:6px}.bgs div{padding:8px;border-radius:10px;background:var(--bg);font-size:13px;opacity:.45}.bgs div.on{opacity:1;background:var(--gl)}
-.tm{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;direction:ltr}.tm small{font-size:11px;color:var(--mu)}.tm input{width:100%;padding:3px;border-radius:8px;border:1px solid var(--mu);background:var(--bg);color:var(--tx);font:inherit;font-size:11px}
-#nx{font-size:13px;text-align:center;margin-top:8px;color:var(--ac);font-weight:700}
-#ch{color:var(--tx)}
-#nt{display:none;position:fixed;inset:0;background:#000b;z-index:20;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 16px;overflow:auto}
-#nt p{font-size:14px;margin:8px 0}
-.ok{width:100%;padding:12px;border-radius:12px;border:0;background:var(--g);color:#fff;font:inherit;margin-top:8px}
-.sm{padding:8px 10px;border-radius:10px;border:1px solid var(--ac);background:none;color:var(--tx);font:inherit;font-size:13px;margin:4px 4px 0 0}
-textarea{width:100%;height:70px;margin-top:8px;border-radius:10px;border:1px solid var(--mu);background:var(--bg);color:var(--tx);font-size:11px}
-#rm{font-size:14px}#rm small{color:var(--mu);display:block;margin-top:4px}
-.pg{display:none}.pg.on{display:block}
-#nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid #8884;padding-bottom:env(safe-area-inset-bottom,0px);z-index:10}
-#nav button{flex:1;padding:10px 2px;border:0;background:none;color:var(--mu);font:inherit;font-size:12px}#nav button.on{color:var(--g);font-weight:700}
-body{padding-bottom:70px}#rs{white-space:pre-line;font-size:14px;margin:8px 0}#rp{display:none}#rr{flex-wrap:wrap}#rr button{padding:6px;font-size:12px}
-@media(min-width:760px){.w{max-width:900px}.pg.on{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:start}.pg.on>.tabs,.pg.on>.sub,.pg.on>.fn{grid-column:1/-1}}
-@media print{body>*:not(#rp){display:none!important}#rp{display:block;color:#000;background:#fff;padding:12px;font-size:12px}#rp h1{font-size:18px}#rp td,#rp th{border-bottom:1px solid #ccc;padding:3px 6px;text-align:start}}
-</style></head><body>
-<div class="w">
-<div class="tabs" id="lg"></div>
-<h1 data-i="title"></h1><div class="sub" data-i="sub"></div>
-<section class="pg on" id="pg-home"><div class="tabs"><button id="t1" class="on" data-i="today"></button><button id="t2" data-i="all"></button></div>
-<div class="card"><svg id="sc" viewBox="0 0 300 230" width="100%" role="img"></svg>
-<div class="pc"><span class="g"><span data-i="good"></span>: <b id="gp">0</b></span><span class="r"><span data-i="bad"></span>: <b id="bp">0</b></span></div>
-<div id="st"></div></div>
-<div class="card"><div class="lv"><span id="lvn"></span><span id="lvp"></span></div><div class="bar"><i id="lvb" style="width:0"></i></div></div>
-<div class="card"><h2 data-i="hp"></h2><div class="pr" id="pr"></div>
-<h2 style="margin-top:14px" data-i="hs"></h2><div class="pr s" id="sn"></div>
-<h2 style="margin-top:14px" data-i="ht"></h2><div class="tm" id="tm"></div><div id="nx"></div></div>
-</section><section class="pg" id="pg-rep"><div class="card"><h2 data-i="hrp"></h2><div class="tabs" id="rr"></div><div id="rs"></div><svg id="rg" viewBox="0 0 360 140" width="100%"></svg><ul id="rl"></ul><button class="tw" id="pdf" data-i="pdf"></button></div>
-<div class="card"><h2><span data-i="hw"></span> <span id="stk" style="float:inline-end;font-size:14px"></span></h2><svg id="ch" viewBox="0 0 304 134" width="100%"></svg><div class="sub" data-i="legend"></div></div>
-<div class="card"><h2 data-i="hb"></h2><div class="bgs" id="bgs"></div></div>
-</section><section class="pg" id="pg-deed"><div class="card"><h2 data-i="hg"></h2><div class="ch gd" id="gc"></div>
-<div class="add"><input id="gn" data-p="pg"><select id="gs"><option>5</option><option>10</option><option>20</option></select><button style="background:var(--g)" id="ga">+</button></div><ul id="gl"></ul></div>
-<div class="card"><h2 data-i="hm"></h2><div class="ch bd" id="bc"></div>
-<div class="add"><input id="bn" data-p="pb"><select id="bs"><option>5</option><option>10</option><option>20</option></select><button style="background:var(--r)" id="ba">+</button></div><ul id="bl"></ul>
-<button class="tw" id="tw" data-i="tw"></button></div>
-</section><section class="pg" id="pg-game"><div class="card"><h2 data-i="hmi"></h2><div id="ms"></div></div><div class="card"><h2 data-i="hq"></h2><div id="qz"></div></div>
-<div class="card"><h2 data-i="hr"></h2><div id="rm"></div></div>
-<div class="card"><h2 data-i="hts"></h2><div class="add"><select id="tsel" style="flex:1"></select></div><button class="tw" id="tbtn" style="font-size:28px">0 / 33</button></div>
-</section><section class="pg" id="pg-more"><div class="card"><h2 data-i="hk"></h2><div class="sub" style="margin:0" data-i="kn"></div><button class="sm" id="bke" data-i="bke"></button><button class="sm" id="bkr" data-i="bkr"></button><button class="sm" id="shr" data-i="shr"></button><textarea id="bk" data-p="kp"></textarea></div>
-<div class="card"><h2 data-i="hd"></h2><div class="sub" style="margin:0" data-i="dn"></div><a class="sm" id="upi" href="upi://pay?pa=majidpkcld@okicici&amp;pn=Majid%20Pk&amp;cu=INR" style="display:inline-block;text-decoration:none;color:var(--tx)" data-i="dbtn"></a><button class="sm" id="dcp" data-i="dcp"></button><div class="sub" id="dmsg" dir="ltr" style="margin-top:6px">majidpkcld@okicici</div></div>
-<div style="text-align:center"><button class="sm" id="nre" data-i="nre"></button></div>
-<div class="fn" data-i="fn"></div></section>
-</div>
-<div id="nav"></div><div id="rp"></div>
-<div id="nt"><div class="card" style="max-width:480px;margin:auto"><div class="tabs" id="lg2"></div><h2 data-i="nh"></h2><p data-i="n1"></p><p data-i="n2"></p><button class="ok" id="nok" data-i="nok"></button></div></div>
-<script>
-var K='mizan-v1',S={},mode='t',cur=0,L='ml',LI={ml:0,en:1,ar:2},TM={},TS_,tc=0,ti=0;
-try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
-try{TM=JSON.parse(localStorage.getItem('mizan-t'))||{}}catch(e){}
-try{L=localStorage.getItem('mizan-l')||'ml'}catch(e){}
-function tr(a){return a[LI[L]]}
-var D={
-title:['⚖️ മീസാൻ – നമസ്കാര ഡയറി','⚖️ Mizan – Prayer Diary','⚖️ الميزان – مفكرة الصلاة'],
-sub:['നന്മ ചെയ്യാനും സ്വന്തം തെറ്റുകൾ തിരിച്ചറിയാനും ഒരു ഓർമ്മപ്പെടുത്തൽ മാത്രം. ഇത് സ്വർഗ്ഗം ഉറപ്പിക്കുന്ന കണക്കല്ല.','A personal reminder to do good and see our own mistakes. It is not a calculation that guarantees Paradise.','تذكير شخصي لفعل الخير ومعرفة أخطائنا. ليس حسابًا يضمن الجنة.'],
-today:['ഇന്ന്','Today','اليوم'],all:['ആകെ','All time','الإجمالي'],
-good:['🌿 നന്മ','🌿 Good','🌿 الحسنات'],bad:['🔥 തിന്മ','🔥 Bad','🔥 السيئات'],
-s0:['തുടങ്ങാം, ബിസ്മില്ലാഹ്!','Let us begin, Bismillah!','هيا نبدأ، بسم الله!'],
-s1:['അൽഹംദുലില്ലാഹ്, നന്മ മുന്നിലാണ്. തുടർന്നും ശ്രമിക്കൂ','Alhamdulillah, the good is ahead. Keep striving','الحمد لله، الحسنات أكثر. واصل المحاولة'],
-s2:['തിന്മ കൂടിയിരിക്കുന്നു. തൗബ ചെയ്ത് നന്മ ചെയ്യാൻ ശ്രമിക്കൂ','Mistakes are ahead. Repent and try to do good','السيئات أكثر. تُب وحاول فعل الخير'],
-s3:['രണ്ടും തുല്യം. ഒരു നന്മ കൂടി ചെയ്യൂ','Equal. Do one more good deed','متساويان. افعل حسنة أخرى'],
-lv:['ലെവൽ','Level','المستوى'],
-hp:['🕌 ഇന്നത്തെ നമസ്കാരം (ഓരോന്നിനും 10)',"🕌 Today's prayers (10 each)",'🕌 صلوات اليوم (10 لكل صلاة)'],
-hs:['🌙 സുന്നത്ത് (ഓരോന്നിനും 5)','🌙 Sunnah (5 each)','🌙 السنن (5 لكل سنة)'],
-ht:['⏰ നമസ്കാര സമയം','⏰ Prayer times','⏰ مواقيت الصلاة'],
-nxt:['അടുത്തത്','Next','التالية'],hh:['മണിക്കൂർ','h','س'],mm:['മിനിറ്റ്','min','د'],
-nt:['സമയം നൽകിയാൽ അടുത്ത നമസ്കാരം കാണിക്കും','Enter times to see the next prayer','أدخل المواقيت لعرض الصلاة التالية'],
-hw:['📊 ഈ ആഴ്ച','📊 This week','📊 هذا الأسبوع'],stk:['🔥 തുടർച്ച','🔥 Streak','🔥 التتابع'],dy:['ദിവസം','days','أيام'],
-legend:['🟩 നന്മ   🟥 തിന്മ','🟩 Good   🟥 Bad','🟩 الحسنات   🟥 السيئات'],
-hb:['🏅 ബാഡ്ജുകൾ','🏅 Badges','🏅 الأوسمة'],
-hg:['🌿 നന്മകൾ ചേർക്കുക','🌿 Add good deeds','🌿 أضف حسنات'],hm:['🔥 തിന്മകൾ രേഖപ്പെടുത്തുക','🔥 Record mistakes','🔥 سجّل أخطاءك'],
-pg:['മറ്റൊരു നന്മ','Another good deed','حسنة أخرى'],pb:['മറ്റൊരു തെറ്റ്','Another mistake','خطأ آخر'],
-tw:['🤲 തൗബ ചെയ്തു (അവസാനത്തെ തിന്മ നീക്കുക)','🤲 I repented (remove last mistake)','🤲 تبتُ (احذف آخر خطأ)'],
-twm:['നന്മ തിന്മയെ മായ്ക്കും. അല്ലാഹു പൊറുക്കട്ടെ 🤲','Good deeds wipe out bad ones. May Allah forgive us 🤲','إن الحسنات يذهبن السيئات. غفر الله لنا 🤲'],
-hr:['💡 ഇന്നത്തെ ഓർമ്മപ്പെടുത്തൽ',"💡 Today's reminder",'💡 تذكير اليوم'],
-hts:['📿 തസ്ബീഹ് (33 പൂർത്തിയായാൽ +5)','📿 Tasbih (+5 at 33)','📿 التسبيح (+5 عند 33)'],
-hk:['💾 ബാക്കപ്പ് / പങ്കുവെക്കൽ','💾 Backup / Share','💾 نسخ احتياطي / مشاركة'],
-kn:['ഡാറ്റ ഈ ഫോണിൽ മാത്രമാണ്. ഫോൺ മാറ്റുമ്പോൾ ബാക്കപ്പ് ഉപയോഗിക്കൂ.','Your data stays on this device only. Use backup when changing phones.','بياناتك على هذا الجهاز فقط. استخدم النسخ الاحتياطي عند تغيير الهاتف.'],
-bke:['ബാക്കപ്പ് എടുക്കുക','Create backup','أنشئ نسخة'],bkr:['പുനഃസ്ഥാപിക്കുക','Restore','استعادة'],shr:['ആപ്പ് പങ്കുവെക്കുക','Share app','شارك التطبيق'],
-kp:['ബാക്കപ്പ് ടെക്സ്റ്റ് ഇവിടെ വരും / പേസ്റ്റ് ചെയ്യുക','Backup text appears here / paste it here','سيظهر النص هنا / الصقه هنا'],
-ko:['പുനഃസ്ഥാപിച്ചു ✓','Restored ✓','تمت الاستعادة ✓'],kx:['ബാക്കപ്പ് ടെക്സ്റ്റ് ശരിയല്ല','Invalid backup text','نص النسخة غير صالح'],
-nre:['ℹ️ അറിയിപ്പ്','ℹ️ Notice','ℹ️ إشعار'],
-fn:['ഇത് ഒരു ഓർമ്മപ്പെടുത്തൽ ഗെയിം മാത്രമാണ്. ആരുടെ സ്ഥാനവും തീരുമാനിക്കുന്നത് അല്ലാഹുവിന്റെ കാരുണ്യവും നീതിയുമാണ്.','This is only a reminder game. Everyone\'s standing is decided by Allah\'s mercy and justice.','هذه لعبة تذكير فقط. مصير كل إنسان بيد الله برحمته وعدله.'],
-nh:['📢 ഒരു പ്രധാന അറിയിപ്പ്','📢 An important notice','📢 إشعار مهم'],
-n1:['ഈ ആപ്പ് അല്ലാഹുവിനെയോ അവന്റെ വിധിയെയോ പരിഹസിക്കാനോ നിസ്സാരമാക്കാനോ ഉള്ളതല്ല. ഒരാളുടെ അമൽ സ്വീകരിക്കപ്പെട്ടോ എന്നും ആർക്ക് സ്വർഗ്ഗം, ആർക്ക് നരകം എന്നും തീരുമാനിക്കുന്നത് അല്ലാഹു മാത്രമാണ്. അത് അളക്കുന്നത് മലക്കുകളുടെ ജോലി ഏറ്റെടുക്കുന്നത് പോലെയാണ്; നമുക്ക് അതിന് അവകാശമില്ല.','This app is not meant to mock or trivialise Allah or His judgement. Only Allah decides whether anyone\'s deeds are accepted and who enters Paradise or Hellfire; measuring that would be like taking over the work of the angels, and we have no right to it.','هذا التطبيق ليس للسخرية من الله أو من حكمه ولا للاستهانة بهما. الله وحده يقضي في قبول الأعمال وفيمن يدخل الجنة أو النار، ومحاولة قياس ذلك أشبه بالقيام بعمل الملائكة، وليس لنا ذلك.'],
-n2:['ഇതിലെ തുലാസും പോയിന്റും ഒരു ഓർമ്മപ്പെടുത്തൽ മാത്രമാണ്: നന്മ ചെയ്യാനും നമ്മുടെ തെറ്റുകൾ നമുക്ക് തന്നെ ബോധ്യപ്പെടാനും തൗബ ചെയ്യാനും. പോയിന്റ് കൊണ്ട് സ്വർഗ്ഗം ഉറപ്പിക്കാൻ ആർക്കും കഴിയില്ല. ഓരോരുത്തരുടെയും രേഖ അവരവരുടെ ഫോണിൽ മാത്രം സൂക്ഷിക്കുന്നു.','The scale and points are only a personal reminder, to help us do more good, see our own mistakes and repent. Points can never guarantee Paradise. Your records stay on your own device.','الميزان والنقاط مجرد تذكير شخصي لنفعل الخير أكثر ونرى أخطاءنا ونتوب. لا يمكن لأي نقاط أن تضمن الجنة. تبقى سجلاتك على جهازك فقط.'],
-nok:['മനസ്സിലായി, തുടരാം','I understand, continue','فهمت، تابع']};
-Object.assign(D,{hd:['🤲 ഐച്ഛികമായ സംഭാവന','🤲 Optional support','🤲 دعم اختياري'],dn:['ഈ ആപ്പ് ഇഷ്ടമായെങ്കിൽ മാത്രം സഹായിക്കാം. എല്ലാ ഫീച്ചറും എല്ലാവർക്കും സൗജന്യമാണ്; സംഭാവനയും പോയിന്റും തമ്മിൽ ബന്ധമില്ല.','Only if you like this app. All features are free for everyone; supporting has no link to any points.','فقط إن أعجبك التطبيق. جميع الميزات مجانية للجميع، والدعم لا علاقة له بأي نقاط.'],dbtn:['UPI വഴി സഹായിക്കാം','Support via UPI (India)','ادعم عبر UPI (الهند)'],dcp:['ID പകർത്തുക','Copy ID','انسخ المعرّف'],dok:['പകർത്തി ✓','Copied ✓','تم النسخ ✓']});
-var PN=[['സുബ്ഹ്','Fajr','الفجر'],['ളുഹ്ർ','Dhuhr','الظهر'],['അസ്ർ','Asr','العصر'],['മഗ്രിബ്','Maghrib','المغرب'],['ഇശാ','Isha','العشاء']];
-var SN=[['തഹജ്ജുദ്','Tahajjud','التهجد'],['ളുഹാ','Duha','الضحى'],['റവാതിബ്','Rawatib','الرواتب'],['വിത്ർ','Witr','الوتر']];
-var GD=[['ഖുർആൻ ഓത്ത്','Quran recitation','تلاوة القرآن',10],['ദിക്ർ / സ്വലാത്ത്','Dhikr & salawat','ذكر وصلاة على النبي',5],['സ്വദഖ','Sadaqah','صدقة',10],['മാതാപിതാക്കളെ സേവിച്ചു','Served my parents','بررت والديّ',20],['നോമ്പ്','Fasting','صيام',20],['നല്ല വാക്ക്','Kind word','كلمة طيبة',5],['ദുആ','Dua','دعاء',5]];
-var BD=[['ഗീബത്ത്','Backbiting','غيبة',10],['കള്ളം','Lying','كذب',10],['ദേഷ്യം / ദുഷിച്ച വാക്ക്','Anger / bad words','غضب أو كلام سيئ',5],['സമയം പാഴാക്കി','Wasted time','ضيعت وقتي',5],['നമസ്കാരം വൈകിച്ചു','Delayed a prayer','أخّرت الصلاة',10],['ഹറാം നോട്ടം','Looked at what is haram','نظر محرّم',10]];
-var TSB=[['സുബ്ഹാനല്ലാഹ്','SubhanAllah','سبحان الله'],['അൽഹംദുലില്ലാഹ്','Alhamdulillah','الحمد لله'],['അല്ലാഹു അക്ബർ','Allahu Akbar','الله أكبر'],['ലാ ഇലാഹ ഇല്ലല്ലാഹ്','La ilaha illallah','لا إله إلا الله'],['സ്വലാത്ത്','Salawat','الصلاة على النبي ﷺ']];
-var LN=[['തുടക്കക്കാരൻ 🌱','ശ്രമശീലൻ 🌿','സ്ഥിരതയുള്ളവൻ 🌳','മുഹ്സിൻ ⭐','ഇഹ്സാൻ 🌙','ഇസ്തിഖാമ 🕌'],['Beginner 🌱','Striving 🌿','Steady 🌳','Muhsin ⭐','Ihsan 🌙','Istiqama 🕌'],['مبتدئ 🌱','مجتهد 🌿','ثابت 🌳','محسن ⭐','إحسان 🌙','استقامة 🕌']];
-var HD=['ഹദീസ് (ആശയം)','Hadith (meaning)','حديث شريف'],QR=['ഖുർആൻ ','Quran ','القرآن '];
-var RM=[[['പ്രവൃത്തികൾ ഉദ്ദേശ്യങ്ങളനുസരിച്ചാണ്.','Actions are judged by intentions.','إنما الأعمال بالنيات.'],0],[['ഏറ്റവും നല്ലവർ മറ്റുള്ളവർക്ക് ഉപകാരം ചെയ്യുന്നവരാണ്.','The best of people are those most beneficial to others.','خير الناس أنفعهم للناس.'],0],[['തിന്മയ്ക്ക് പിന്നാലെ നന്മ ചെയ്യുക, അത് തിന്മയെ മായ്ക്കും.','Follow a bad deed with a good one and it will wipe it out.','وأتبع السيئة الحسنة تمحها.'],0],[['നിന്റെ സഹോദരനെ നോക്കി പുഞ്ചിരിക്കുന്നതും സ്വദഖയാണ്.','Smiling at your brother is charity.','تبسمك في وجه أخيك صدقة.'],0],[['നിശ്ചയമായും പ്രയാസത്തോടൊപ്പം എളുപ്പമുണ്ട്.','Indeed, with hardship comes ease.','إِنَّ مَعَ الْعُسْرِ يُسْرًا'],'94:6'],[['അല്ലാഹുവിന്റെ സ്മരണ കൊണ്ടാണ് ഹൃദയങ്ങൾ ശാന്തമാകുന്നത്.','In the remembrance of Allah hearts find rest.','أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ'],'13:28']];
-var BGN=[['🕌 ആദ്യ നമസ്കാരം','🕌 First prayer','🕌 أول صلاة'],['✅ ഒരു ദിവസം 5 നമസ്കാരം','✅ All 5 prayers in a day','✅ الصلوات الخمس في يوم'],['🔥 3 ദിവസം തുടർച്ച','🔥 3-day streak','🔥 ٣ أيام متتالية'],['🏅 7 ദിവസം തുടർച്ച','🏅 7-day streak','🏅 ٧ أيام متتالية'],['🌙 തഹജ്ജുദ്','🌙 Tahajjud','🌙 التهجد'],['💝 3 സ്വദഖ','💝 3 sadaqahs','💝 ٣ صدقات'],['🤲 തൗബ ചെയ്തു','🤲 Repented','🤲 التوبة'],['⚖️ ഇന്ന് നന്മ > തിന്മ','⚖️ Today good > bad','⚖️ اليوم الخير أكثر']];
-var $=function(i){return document.getElementById(i)};
-function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
-function dk(){return new Date().toLocaleDateString('en-CA')}
-function day(){var d=dk();if(!S[d])S[d]={p:[0,0,0,0,0],g:[],b:[],s:[0,0,0,0]};if(!S[d].s)S[d].s=[0,0,0,0];return S[d]}
-function dsum(x){var g=0,b=0;x.p.forEach(function(v){g+=v*10});(x.s||[]).forEach(function(v){g+=v*5});x.g.forEach(function(v){g+=v[1]});x.b.forEach(function(v){b+=v[1]});return[g,b]}
-function tot(){var g=0,b=0,ds=mode=='t'?[day()]:Object.keys(S).map(function(k){return S[k]});ds.forEach(function(d){var q=dsum(d);g+=q[0];b+=q[1]});return[g,b]}
-function draw(t){var a=t*Math.PI/180,c=Math.cos(a),s=Math.sin(a),cx=150,cy=50,lx=cx-95*c,ly=cy-95*s,rx=cx+95*c,ry=cy+95*s,h=80;
-function pan(x,y,col,em){return '<line x1="'+x+'" y1="'+y+'" x2="'+(x-36)+'" y2="'+(y+h)+'" stroke="#999" stroke-width="1.5"/><line x1="'+x+'" y1="'+y+'" x2="'+(x+36)+'" y2="'+(y+h)+'" stroke="#999" stroke-width="1.5"/><path d="M'+(x-42)+' '+(y+h)+'h84a42 22 0 0 1-84 0z" fill="'+col+'"/><text x="'+x+'" y="'+(y+h-6)+'" font-size="26" text-anchor="middle">'+em+'</text>'}
-$('sc').innerHTML='<rect x="144" y="50" width="12" height="150" rx="5" fill="#b8892b"/><rect x="100" y="198" width="100" height="12" rx="6" fill="#b8892b"/><line x1="'+lx+'" y1="'+ly+'" x2="'+rx+'" y2="'+ry+'" stroke="#b8892b" stroke-width="7" stroke-linecap="round"/><circle cx="150" cy="50" r="8" fill="#e0b44f"/>'+pan(lx,ly,'#1f8a5b','🌿')+pan(rx,ry,'#c0392b','🔥')}
-function tween(to){var f=cur,t0=null;function st(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/700);k=1-Math.pow(1-k,3);cur=f+(to-f)*k;draw(cur);if(k<1)requestAnimationFrame(st)}requestAnimationFrame(st)}
-function btn(txt,on,fn){var e=document.createElement('button');e.textContent=(on?'✓ ':'')+txt;e.className=on?'on':'';e.onclick=fn;return e}
-function render(){var d=day(),T=tot(),g=T[0],b=T[1];$('gp').textContent=g;$('bp').textContent=b;tween(g+b==0?0:-22*(g-b)/Math.max(g,b));
-$('st').textContent=tr(g+b==0?D.s0:g>b?D.s1:b>g?D.s2:D.s3);
-$('pr').innerHTML='';PN.forEach(function(n,i){$('pr').appendChild(btn(tr(n),d.p[i],function(){d.p[i]=d.p[i]?0:1;save();render()}))});
-$('sn').innerHTML='';SN.forEach(function(n,i){$('sn').appendChild(btn(tr(n),d.s[i],function(){d.s[i]=d.s[i]?0:1;save();render()}))});
-list('gl',d.g);list('bl',d.b);extra()}
-function list(id,a){var u=$(id);u.innerHTML='';a.forEach(function(x,i){var l=document.createElement('li');l.innerHTML='<span></span><button>×</button>';l.firstChild.textContent=x[0]+' (+'+x[1]+')';l.lastChild.onclick=function(){a.splice(i,1);save();render()};u.appendChild(l)})}
-function extra(){var ks=Object.keys(S).sort(),G=0,B=0,days={};
-ks.forEach(function(k){var q=dsum(S[k]);days[k]=q;G+=q[0];B+=q[1]});
-var net=Math.max(0,G-B),Lv=[0,100,300,600,1000,2000],li=0;Lv.forEach(function(v,i){if(net>=v)li=i});var nx=Lv[li+1];
-$('lvn').textContent=tr(D.lv)+' '+(li+1)+': '+LN[LI[L]][li];$('lvp').textContent=nx?net+' / '+nx:net+' ✨';$('lvb').style.width=(nx?(net-Lv[li])/(nx-Lv[li])*100:100)+'%';
-var W='',mx=10,ds=[];for(var i=6;i>=0;i--){var dt=new Date();dt.setDate(dt.getDate()-i);ds.push([days[dt.toLocaleDateString('en-CA')]||[0,0],dt.toLocaleDateString(L,{weekday:'short'})])}
-ds.forEach(function(q){mx=Math.max(mx,q[0][0],q[0][1])});
-ds.forEach(function(q,i){var x=10+i*42,gh=q[0][0]/mx*100,bh=q[0][1]/mx*100;W+='<rect x="'+x+'" y="'+(110-gh)+'" width="14" height="'+gh+'" rx="3" fill="#1f8a5b"/><rect x="'+(x+16)+'" y="'+(110-bh)+'" width="14" height="'+bh+'" rx="3" fill="#c0392b"/><text x="'+(x+15)+'" y="128" font-size="9" text-anchor="middle" fill="currentColor">'+q[1]+'</text>'});$('ch').innerHTML=W;
-var sk=0,dd=new Date();for(var i=0;i<400;i++){var x=S[dd.toLocaleDateString('en-CA')];if(x&&x.p.every(function(v){return v}))sk++;else if(i>0)break;dd.setDate(dd.getDate()-1)}
-$('stk').textContent=tr(D.stk)+': '+sk+' '+tr(D.dy);
-var any=ks.some(function(k){return S[k].p.some(function(v){return v})}),tw=0,sd=0;
-ks.forEach(function(k){tw+=S[k].tw||0;S[k].g.forEach(function(v){if(/സ്വദഖ|Sadaqah|صدقة/.test(v[0]))sd++})});
-var t0=days[dk()]||[0,0];
-var on=[any,ks.some(function(k){return S[k].p.every(function(v){return v})}),sk>=3,sk>=7,ks.some(function(k){return(S[k].s||[])[0]}),sd>=3,tw>0,t0[0]>t0[1]];
-$('bgs').innerHTML='';BGN.forEach(function(n,i){var e=document.createElement('div');e.textContent=tr(n);e.className=on[i]?'on':'';$('bgs').appendChild(e)})}
-function nextP(){var n=new Date(),best=null,bi=0;PN.forEach(function(p,i){if(!TM[i])return;var a=TM[i].split(':'),d=new Date();d.setHours(+a[0],+a[1],0,0);if(d<n)d.setDate(d.getDate()+1);if(!best||d<best){best=d;bi=i}});
-$('nx').textContent=best?tr(D.nxt)+': '+tr(PN[bi])+' – '+Math.floor((best-n)/36e5)+' '+tr(D.hh)+' '+Math.floor((best-n)%36e5/6e4)+' '+tr(D.mm):tr(D.nt)}
-function times(){var t=$('tm');t.innerHTML='';PN.forEach(function(n,i){var w=document.createElement('div'),s=document.createElement('small'),p=document.createElement('input');s.textContent=tr(n);p.type='time';p.value=TM[i]||'';p.onchange=function(){TM[i]=p.value;try{localStorage.setItem('mizan-t',JSON.stringify(TM))}catch(e){}nextP()};w.appendChild(s);w.appendChild(p);t.appendChild(w)})}
-function chips(id,arr,key){$(id).innerHTML='';arr.forEach(function(x){var e=document.createElement('button');e.textContent=tr(x)+' +'+x[3];e.onclick=function(){day()[key].push([tr(x),x[3]]);save();render()};$(id).appendChild(e)})}
-function lang(l){L=l;try{localStorage.setItem('mizan-l',l)}catch(e){}
-document.documentElement.lang=l;document.documentElement.dir=l=='ar'?'rtl':'ltr';
-document.querySelectorAll('[data-i]').forEach(function(e){e.textContent=tr(D[e.dataset.i])});
-document.querySelectorAll('[data-p]').forEach(function(e){e.placeholder=tr(D[e.dataset.p])});
-['lg','lg2'].forEach(function(id){var c=$(id);c.innerHTML='';[['ml','മലയാളം'],['en','English'],['ar','العربية']].forEach(function(o){var e=document.createElement('button');e.textContent=o[1];e.className=o[0]==l?'on':'';e.onclick=function(){lang(o[0])};c.appendChild(e)})});
-chips('gc',GD,'g');chips('bc',BD,'b');
-$('tsel').innerHTML='';TSB.forEach(function(n,i){var o=document.createElement('option');o.value=i;o.textContent=tr(n);$('tsel').appendChild(o)});$('tsel').value=ti;
-var r=RM[Math.floor(Date.now()/864e5)%RM.length];$('rm').innerHTML='<span></span><small></small>';$('rm').firstChild.textContent=tr(r[0]);$('rm').lastChild.textContent=r[1]?tr(QR)+r[1]:tr(HD);
-times();nextP();render()}
-$('ga').onclick=function(){var v=$('gn').value.trim();if(v){day().g.push([v,+$('gs').value]);$('gn').value='';save();render()}};
-$('ba').onclick=function(){var v=$('bn').value.trim();if(v){day().b.push([v,+$('bs').value]);$('bn').value='';save();render()}};
-$('tw').onclick=function(){var d=day();if(d.b.length){d.b.pop();d.tw=(d.tw||0)+1;save();render();$('st').textContent=tr(D.twm)}};
-$('t1').onclick=function(){mode='t';$('t1').className='on';$('t2').className='';render()};
-$('t2').onclick=function(){mode='a';$('t2').className='on';$('t1').className='';render()};
-$('tsel').onchange=function(){ti=+this.value;tc=0;$('tbtn').textContent='0 / 33'};
-$('tbtn').onclick=function(){tc++;try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}if(tc>=33){day().g.push([tr(TSB[ti])+' ×33',5]);tc=0;save();render()}$('tbtn').textContent=tc+' / 33'};
-$('bke').onclick=function(){$('bk').value=JSON.stringify({s:S,t:TM});$('bk').select()};
-$('bkr').onclick=function(){try{var o=JSON.parse($('bk').value);if(!o.s)throw 1;S=o.s;TM=o.t||{};save();localStorage.setItem('mizan-t',JSON.stringify(TM));times();nextP();render();$('bk').value=tr(D.ko)}catch(e){$('bk').value=tr(D.kx)}};
-$('shr').onclick=function(){var u=location.href;if(navigator.share){navigator.share({title:'Mizan',url:u}).catch(function(){})}else{$('bk').value=u;$('bk').select()}};
-function notice(){$('nt').style.display='block'}
-$('nok').onclick=function(){$('nt').style.display='none';try{localStorage.setItem('mizan-ack','1')}catch(e){}};
-$('nre').onclick=notice;
-$('dcp').onclick=function(){var id='majidpkcld@okicici';function done(){$('dmsg').textContent=id+' – '+tr(D.dok)}try{navigator.clipboard.writeText(id).then(done,done)}catch(e){done()}};
-var ack=null;try{ack=localStorage.getItem('mizan-ack')}catch(e){}if(!ack)notice();
-
-var M3=function(a,b,c){return[a,b,c]};
-Object.assign(D,{nh:M3('ഹോം','Home','الرئيسية'),nd:M3('നന്മ/തിന്മ','Deeds','الأعمال'),nr:M3('റിപ്പോർട്ട്','Reports','التقارير'),ng:M3('ഗെയിം','Games','ألعاب'),nm:M3('കൂടുതൽ','More','المزيد'),
-hrp:M3('📈 പുരോഗതി റിപ്പോർട്ട്','📈 Progress report','📈 تقرير التقدم'),pdf:M3('⬇️ PDF ഡൗൺലോഡ് (Save as PDF)','⬇️ Download PDF (Save as PDF)','⬇️ تنزيل PDF (حفظ كـ PDF)'),
-lp:M3('നമസ്കാരം','Prayers','الصلوات'),la:M3('സജീവ ദിവസം','Active days','أيام النشاط'),ln:M3('ആകെ','Net','الصافي'),
-hmi:M3('🎯 ഇന്നത്തെ മിഷൻ','🎯 Today\'s missions','🎯 مهام اليوم'),m1:M3('5 നമസ്കാരം പൂർത്തിയാക്കുക','Complete 5 prayers','أتمّ الصلوات الخمس'),m2:M3('ഒരു നന്മയെങ്കിലും ചെയ്യുക','Do at least one good deed','افعل حسنة واحدة على الأقل'),m3:M3('ക്വിസ് കളിക്കുക (ബോണസ്)','Play the quiz (bonus)','العب الاختبار (مكافأة)'),
-ms:M3('🔥 മിഷൻ സ്ട്രീക്ക്','🔥 Mission streak','🔥 سلسلة المهام'),best:M3('ഏറ്റവും കൂടുതൽ','Best','الأفضل'),
-warn:M3('ആദ്യ രണ്ട് മിഷൻ ഇന്ന് പൂർത്തിയാക്കിയില്ലെങ്കിൽ നാളെ സ്ട്രീക്ക് പൂജ്യമാകും!','Finish the first two missions today or your streak resets tomorrow!','أنجز أول مهمتين اليوم وإلا ستعود السلسلة إلى الصفر غدًا!'),ok:M3('സ്ട്രീക്ക് ഇന്ന് സുരക്ഷിതം ✓','Streak is safe today ✓','السلسلة آمنة اليوم ✓'),
-hq:M3('🧠 ദിവസേനയുള്ള ക്വിസ്','🧠 Daily quiz','🧠 اختبار يومي'),qs:M3('തുടങ്ങാം','Start','ابدأ'),qa:M3('വീണ്ടും കളിക്കാം','Play again','العب مجددًا'),qd:M3('സ്കോർ','Score','النتيجة'),qdone:M3('ഇന്നത്തെ പോയിന്റ് ലഭിച്ചു ✓','Points earned today ✓','تم احتساب نقاط اليوم ✓')});
-var RL=[M3('ഇന്ന്','Today','اليوم'),M3('7 ദിവസം','7 days','٧ أيام'),M3('1 മാസം','1 month','شهر'),M3('6 മാസം','6 months','٦ أشهر'),M3('1 വർഷം','1 year','سنة')],RN=[1,7,30,180,365],rn=7,RD=null;
-var QB=[['ഇസ്ലാമിന്റെ സ്തംഭങ്ങൾ എത്ര?','How many pillars of Islam?',[['3','3'],['4','4'],['5','5'],['6','6']],2],['സുബ്ഹിന്റെ ഫർള് റക്അത്ത് എത്ര?','How many obligatory rakats in Fajr?',[['2','2'],['3','3'],['4','4'],['5','5']],0],['മഗ്രിബിന്റെ ഫർള് റക്അത്ത് എത്ര?','How many obligatory rakats in Maghrib?',[['2','2'],['3','3'],['4','4']],1],['നോമ്പ് നിർബന്ധമായ മാസം?','Which month is fasting obligatory?',[['റജബ്','Rajab'],['റമദാൻ','Ramadan'],['ശവ്വാൽ','Shawwal'],['മുഹറം','Muharram']],1],['ഖുർആനിലെ ഏറ്റവും വലിയ സൂറത്ത്?','The longest surah of the Quran?',[['അൽ-ബഖറ','Al-Baqarah'],['യാസീൻ','Ya-Sin'],['അൽ-ഫാതിഹ','Al-Fatiha'],['അൽ-ഇഖ്ലാസ്','Al-Ikhlas']],0],['ഖുർആനിൽ എത്ര സൂറത്തുകൾ?','How many surahs in the Quran?',[['99','99'],['110','110'],['114','114'],['120','120']],2],['നബി ﷺ ജനിച്ച നഗരം?','The city where the Prophet ﷺ was born?',[['മദീന','Madinah'],['മക്ക','Makkah'],['ജിദ്ദ','Jeddah'],['ത്വായിഫ്','Taif']],1],['ഖുർആനിലെ ആദ്യ സൂറത്ത് (ക്രമത്തിൽ)?','The first surah in the Quran\'s order?',[['അൽ-ഫാതിഹ','Al-Fatiha'],['അൽ-ബഖറ','Al-Baqarah'],['അൽ-ഇഖ്ലാസ്','Al-Ikhlas'],['അന്നാസ്','An-Nas']],0]],QZ=null;
-var PG=['home','deed','rep','game','more'],NK=['nh','nd','nr','ng','nm'],NI=['🏠','⚖️','📈','🎮','⋯'],cp='home';
-function go(p){cp=p;PG.forEach(function(x){$('pg-'+x).className='pg'+(x==p?' on':'')});extra2();window.scrollTo(0,0)}
-function add(a,b){return a+b}
-function btn2(t,f){var b=document.createElement('button');b.className='sm';b.style.cssText='display:block;width:100%;margin:6px 0;padding:12px';b.textContent=t;b.onclick=f;return b}
-function mstreak(){var run=0,best=0,st=0,live=1;for(var i=0;i<800;i++){var d=new Date();d.setDate(d.getDate()-i);var x=S[d.toLocaleDateString('en-CA')],ok=x&&x.p.every(function(v){return v})&&x.g.length>0;if(ok){run++;if(live)st++}else{if(i>0)live=0;run=0}if(run>best)best=run}return[st,best]}
-function miss(){var d=day(),s=mstreak(),a=d.p.every(function(v){return v}),b=d.g.length>0,c=d.q!=null,m=$('ms');m.innerHTML='';
-[[D.m1,a],[D.m2,b],[D.m3,c]].forEach(function(x){var e=document.createElement('div');e.textContent=(x[1]?'✅ ':'⬜ ')+tr(x[0]);m.appendChild(e)});
-var t=document.createElement('div');t.style.cssText='margin-top:8px;font-weight:700';t.textContent=tr(D.ms)+': '+s[0]+'  ('+tr(D.best)+': '+s[1]+')';m.appendChild(t);
-var w=document.createElement('div');w.className='sub';w.textContent=tr(a&&b?D.ok:D.warn);m.appendChild(w)}
-function quiz(){var d=day(),el=$('qz');el.innerHTML='';
-if(!QZ){var m=document.createElement('div');m.textContent=d.q!=null?tr(D.qdone)+' ('+tr(D.qd)+' '+d.q+'/5)':'';el.appendChild(m);el.appendChild(btn2(tr(d.q!=null?D.qa:D.qs),function(){var ix=QB.map(function(_,i){return i}).sort(function(){return Math.random()-.5}).slice(0,5);QZ={ix:ix,i:0,s:0};quiz()}));return}
-var q=QB[QZ.ix[QZ.i]],h=document.createElement('div');h.style.fontWeight='700';h.textContent=(QZ.i+1)+'/5  '+(L=='ml'?q[0]:q[1]);el.appendChild(h);
-q[2].forEach(function(o,i){var b=btn2(L=='ml'?o[0]:o[1],function(){var ok=i==q[3];if(ok)QZ.s++;b.textContent=(ok?'✅ ':'❌ ')+b.textContent;el.querySelectorAll('button').forEach(function(x){x.disabled=true});setTimeout(function(){QZ.i++;if(QZ.i>=5){var dd=day();if(dd.q==null){dd.q=QZ.s;dd.g.push([tr(['ക്വിസ്','Quiz','اختبار']),QZ.s>=3?5:2])}save();QZ=null;render()}else quiz()},900)});el.appendChild(b)})}
-function rep(){var bar=$('rr');bar.innerHTML='';RN.forEach(function(n,i){var b=document.createElement('button');b.textContent=tr(RL[i]);b.className=n==rn?'on':'';b.onclick=function(){rn=n;rep()};bar.appendChild(b)});
-var bs=rn<=30?1:rn==180?7:30,bk=[],T={g:0,b:0,p:0,s:0,a:0},dl=[],fm=function(d){return d.toLocaleDateString(L,{day:'numeric',month:'short'})};
-for(var i=rn-1;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);var x=S[d.toLocaleDateString('en-CA')],q=x?dsum(x):[0,0],p=x?x.p.reduce(add,0):0,s=x&&x.s?x.s.reduce(add,0):0,j=Math.floor((rn-1-i)/bs);
-if(!bk[j])bk[j]={f:fm(d),g:0,b:0,p:0,s:0,n:0};var B=bk[j];B.l=fm(d);B.n++;B.g+=q[0];B.b+=q[1];B.p+=p;B.s+=s;T.g+=q[0];T.b+=q[1];T.p+=p;T.s+=s;
-if(x&&(p||s||x.g.length||x.b.length)){T.a++;dl.push([fm(d),p,s,x.g,x.b])}}
-$('rs').textContent=tr(D.good)+' '+T.g+' · '+tr(D.bad)+' '+T.b+' · '+tr(D.ln)+' '+(T.g-T.b)+'\n🕌 '+T.p+'/'+rn*5+' · 🌙 '+T.s+' · '+tr(D.la)+' '+T.a+'/'+rn;
-var mx=10;bk.forEach(function(B){mx=Math.max(mx,B.g,B.b)});var w=360/bk.length,G='';
-bk.forEach(function(B,i){var gh=120*B.g/mx,bh=120*B.b/mx,x=i*w+w*.05;G+='<rect x="'+x+'" y="'+(125-gh)+'" width="'+w*.4+'" height="'+gh+'" fill="#1f8a5b"/><rect x="'+(x+w*.45)+'" y="'+(125-bh)+'" width="'+w*.4+'" height="'+bh+'" fill="#c0392b"/>'});
-G+='<text x="2" y="138" font-size="9" fill="currentColor">'+bk[0].f+'</text><text x="358" y="138" font-size="9" text-anchor="end" fill="currentColor">'+bk[bk.length-1].l+'</text>';$('rg').innerHTML=G;$('rg').style.color='var(--tx)';
-var ul=$('rl');ul.innerHTML='';bk.slice().reverse().forEach(function(B){var l=document.createElement('li');l.textContent=(bs==1?B.f:B.f+' – '+B.l)+'  🕌 '+B.p+'/'+B.n*5+'  🌙 '+B.s+'  +'+B.g+' / −'+B.b;ul.appendChild(l)});
-RD={T:T,bk:bk,dl:dl,bs:bs}}
-$('pdf').onclick=function(){if(!RD)return;var r=$('rp');r.innerHTML='';function e(t,x,c){var n=document.createElement(t);n.textContent=x;if(c)n.style.cssText=c;r.appendChild(n);return n}
-e('h1',tr(D.title));e('div',tr(RL[RN.indexOf(rn)])+' · '+new Date().toLocaleDateString(L));e('div',$('rs').textContent,'white-space:pre-line;margin:8px 0');
-var t=document.createElement('table');t.style.width='100%';RD.bk.slice().reverse().forEach(function(B){var tr_=t.insertRow();[(RD.bs==1?B.f:B.f+' – '+B.l),'🕌 '+B.p+'/'+B.n*5,'🌙 '+B.s,'+'+B.g,'−'+B.b].forEach(function(v){tr_.insertCell().textContent=v})});r.appendChild(t);
-if(rn<=30){e('h2',tr(D.hg)+' / '+tr(D.hm),'margin-top:12px');RD.dl.forEach(function(x){e('div',x[0]+'  🕌 '+x[1]+'/5  🌙 '+x[2],'font-weight:700;margin-top:6px');x[3].forEach(function(g){e('div','  + '+g[0]+' ('+g[1]+')')});x[4].forEach(function(b){e('div','  − '+b[0]+' ('+b[1]+')')})})}
-e('div',tr(D.fn),'margin-top:14px;font-size:10px');window.print()};
-function extra2(){var nv=$('nav');nv.innerHTML='';PG.forEach(function(x,i){var b=document.createElement('button');b.textContent=NI[i]+' '+tr(D[NK[i]]);b.className=x==cp?'on':'';b.onclick=function(){go(x)};nv.appendChild(b)});
-if(cp=='rep')rep();if(cp=='game'){miss();quiz()}}
-var _r=render;render=function(){_r();extra2()};
-setInterval(nextP,30000);draw(0);lang(L);
-try{if("serviceWorker" in navigator&&location.protocol.indexOf("http")==0)navigator.serviceWorker.register("sw.js")}catch(e){}
-</script></body></html>
+<!doctype html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MADRASA 360</title>
+<meta name="theme-color" content="#0b3d2c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MADRASA 360">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button id="menuBtn" aria-label="Menu">☰</button>
+  <img id="logo" src="icon-192.png" alt="">
+  <strong id="brand">MADRASA 360</strong>
+  <select id="lang" aria-label="Language">
+    <option value="ml">മലയാളം</option><option value="en">English</option><option value="ar">العربية</option>
+  </select>
+  <button id="themeBtn" aria-label="Theme">◐</button>
+</header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<div id="tabs"></div>
+<div id="print"></div>
+<script src="setup.js"></script>
+<script src="modules.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
